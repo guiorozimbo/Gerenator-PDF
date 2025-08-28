@@ -1,0 +1,94 @@
+﻿<Window x:Class="GeratorPDF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Merge de PDFs" Height="600" Width="800"
+        Background="#2D3A49"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="MainButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#1E90FF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Merge de PDFs"
+                   Foreground="#F0F0F0"
+                   FontSize="32"
+                   FontWeight="Bold"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,20"/>
+
+        <Border Grid.Row="1"
+                BorderBrush="#3E4E5C"
+                BorderThickness="2"
+                CornerRadius="10"
+                Background="#3E4E5C"
+                Margin="0,0,0,20"
+                Padding="20"
+                AllowDrop="True"
+                Drop="DropZone_Drop">
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                <TextBlock Text="📁" FontSize="60" HorizontalAlignment="Center" Foreground="#F0F0F0"/>
+                <TextBlock Text="Arraste e solte seus arquivos PDF aqui"
+                           Foreground="#A0A0A0"
+                           FontSize="18"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <ListView x:Name="FileList"
+                  Grid.Row="1"
+                  Background="Transparent"
+                  BorderBrush="Transparent"
+                  Foreground="#F0F0F0"
+                  Margin="20"
+                  d:ItemsSource="{d:SampleData ItemCount=3}">
+        </ListView>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+            <Button Content="➕ Adicionar Arquivos"
+                    Style="{StaticResource MainButtonStyle}"
+                    Click="AddFiles_Click"/>
+            <Button Content="🧹 Limpar Lista"
+                    Style="{StaticResource MainButtonStyle}"
+                    Click="ClearList_Click"/>
+        </StackPanel>
+
+        <Button Content="✨ Iniciar Merge"
+                Grid.Row="3"
+                HorizontalAlignment="Center"
+                FontSize="20"
+                Padding="20,10"
+                Background="#1E90FF"
+                Foreground="White"
+                BorderBrush="Transparent"
+                Click="Merge_Click"/>
+    </Grid>
+</Window>
